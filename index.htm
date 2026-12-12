@@ -1,0 +1,2562 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الفصل الثالث: الأحزاب السياسية - التربية الوطنية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg-primary: #0a0a1a;
+    --bg-secondary: #1a1035;
+    --bg-card: rgba(45, 27, 78, 0.6);
+    --bg-card-solid: #2d1b4e;
+    --text-primary: #ffffff;
+    --text-secondary: #c8b8e8;
+    --accent-1: #00d4aa;
+    --accent-2: #7c4dff;
+    --accent-3: #ff6b9d;
+    --accent-4: #ffd93d;
+    --border-color: rgba(124, 77, 255, 0.3);
+    --border-glow: rgba(0, 212, 170, 0.4);
+    --shadow-color: rgba(0, 0, 0, 0.3);
+    --gradient-1: linear-gradient(135deg, #00706E, #211740);
+    --gradient-2: linear-gradient(135deg, #7c4dff, #00d4aa);
+    --gradient-3: linear-gradient(135deg, #ff6b9d, #ffd93d);
+    --correct-bg: rgba(0, 200, 83, 0.15);
+    --correct-border: #00c853;
+    --wrong-bg: rgba(255, 23, 68, 0.15);
+    --wrong-border: #ff1744;
+    --card-blur: blur(12px);
+    --particles-opacity: 0.6;
+    --table-header-bg: rgba(124, 77, 255, 0.3);
+    --table-row-bg: rgba(45, 27, 78, 0.3);
+    --table-row-alt-bg: rgba(45, 27, 78, 0.5);
+    --info-card-bg: rgba(0, 212, 170, 0.1);
+    --info-card-border: rgba(0, 212, 170, 0.3);
+    --stat-card-bg: rgba(255, 107, 157, 0.1);
+    --stat-card-border: rgba(255, 107, 157, 0.3);
+    --def-card-bg: rgba(124, 77, 255, 0.1);
+    --def-card-border: rgba(124, 77, 255, 0.4);
+    --progress-bg: rgba(255,255,255,0.1);
+    --toast-bg: rgba(45, 27, 78, 0.95);
+    --scrolltop-bg: var(--accent-2);
+    --quiz-option-bg: rgba(45, 27, 78, 0.4);
+    --quiz-option-border: rgba(124, 77, 255, 0.2);
+    --quiz-option-hover: rgba(124, 77, 255, 0.15);
+    --section-icon-bg: rgba(124, 77, 255, 0.2);
+    --important-bg: rgba(255, 217, 61, 0.08);
+    --important-border: rgba(255, 217, 61, 0.3);
+}
+
+body.light-mode {
+    --bg-primary: #f4f8ff;
+    --bg-secondary: #e9f1ff;
+    --bg-card: rgba(255, 255, 255, 0.9);
+    --bg-card-solid: #ffffff;
+    --text-primary: #1a1a2e;
+    --text-secondary: #4a4a6a;
+    --accent-1: #00897b;
+    --accent-2: #5c2fc2;
+    --accent-3: #e91e63;
+    --accent-4: #ff8f00;
+    --border-color: rgba(92, 47, 194, 0.2);
+    --border-glow: rgba(0, 137, 123, 0.3);
+    --shadow-color: rgba(0, 0, 0, 0.08);
+    --gradient-1: linear-gradient(135deg, #e9f1ff, #f4f8ff);
+    --gradient-2: linear-gradient(135deg, #5c2fc2, #00897b);
+    --gradient-3: linear-gradient(135deg, #e91e63, #ff8f00);
+    --correct-bg: rgba(0, 200, 83, 0.1);
+    --correct-border: #00c853;
+    --wrong-bg: rgba(255, 23, 68, 0.1);
+    --wrong-border: #ff1744;
+    --card-blur: blur(0px);
+    --particles-opacity: 0.08;
+    --table-header-bg: rgba(92, 47, 194, 0.1);
+    --table-row-bg: rgba(233, 241, 255, 0.5);
+    --table-row-alt-bg: rgba(244, 248, 255, 0.8);
+    --info-card-bg: rgba(0, 137, 123, 0.06);
+    --info-card-border: rgba(0, 137, 123, 0.2);
+    --stat-card-bg: rgba(233, 30, 99, 0.06);
+    --stat-card-border: rgba(233, 30, 99, 0.2);
+    --def-card-bg: rgba(92, 47, 194, 0.06);
+    --def-card-border: rgba(92, 47, 194, 0.2);
+    --progress-bg: rgba(0,0,0,0.08);
+    --toast-bg: rgba(255, 255, 255, 0.97);
+    --scrolltop-bg: var(--accent-2);
+    --quiz-option-bg: rgba(233, 241, 255, 0.6);
+    --quiz-option-border: rgba(92, 47, 194, 0.15);
+    --quiz-option-hover: rgba(92, 47, 194, 0.08);
+    --section-icon-bg: rgba(92, 47, 194, 0.1);
+    --important-bg: rgba(255, 143, 0, 0.06);
+    --important-border: rgba(255, 143, 0, 0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    transition: all 0.4s ease;
+    overflow-x: hidden;
+    line-height: 1.8;
+}
+
+/* Particles */
+#particles-container {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: var(--particles-opacity);
+    transition: opacity 0.4s ease;
+}
+
+.particle {
+    position: absolute;
+    border-radius: 50%;
+    animation: floatParticle linear infinite;
+}
+
+@keyframes floatParticle {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+}
+
+/* Progress Bar */
+#progress-bar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--progress-bg);
+    z-index: 10000;
+}
+
+#progress-fill {
+    height: 100%;
+    background: var(--gradient-2);
+    width: 0%;
+    transition: width 0.3s ease;
+    border-radius: 0 2px 2px 0;
+}
+
+/* Score Counter */
+#score-counter {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    background: var(--bg-card);
+    backdrop-filter: var(--card-blur);
+    border: 1px solid var(--border-color);
+    padding: 8px 18px;
+    border-radius: 50px;
+    z-index: 9999;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--accent-1);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.4s ease;
+    box-shadow: 0 4px 15px var(--shadow-color);
+}
+
+#score-counter .score-icon { font-size: 18px; }
+
+/* Theme Toggle */
+#theme-toggle {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 2px solid var(--border-color);
+    background: var(--bg-card);
+    backdrop-filter: var(--card-blur);
+    cursor: pointer;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    transition: all 0.4s ease;
+    box-shadow: 0 4px 15px var(--shadow-color);
+}
+
+#theme-toggle:hover {
+    transform: rotate(180deg) scale(1.1);
+    border-color: var(--accent-1);
+}
+
+/* Scroll To Top */
+#scroll-top {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--scrolltop-bg);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-size: 22px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    transition: all 0.4s ease;
+    box-shadow: 0 4px 20px rgba(124, 77, 255, 0.4);
+}
+
+#scroll-top:hover {
+    transform: translateY(-5px);
+}
+
+/* Toast */
+#toast {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: var(--toast-bg);
+    color: var(--text-primary);
+    padding: 12px 24px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    font-family: 'Cairo', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    z-index: 99999;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.4s ease;
+    box-shadow: 0 8px 30px var(--shadow-color);
+}
+
+#toast.show {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* Main Container */
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 30px 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Hero */
+.hero {
+    text-align: center;
+    padding: 80px 20px 50px;
+    position: relative;
+}
+
+.hero-badge {
+    display: inline-block;
+    background: var(--gradient-2);
+    color: #fff;
+    padding: 6px 20px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+.hero h1 {
+    font-size: 2.8em;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--accent-1), var(--accent-2), var(--accent-3), var(--accent-4));
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientShift 4s ease infinite;
+    margin-bottom: 10px;
+    line-height: 1.4;
+}
+
+@keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+.hero p {
+    color: var(--text-secondary);
+    font-size: 1.1em;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Section */
+.section {
+    margin-bottom: 50px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease;
+}
+
+.section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.section-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 16px;
+    background: var(--section-icon-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    flex-shrink: 0;
+    border: 1px solid var(--border-color);
+}
+
+.section-header h2 {
+    font-size: 1.6em;
+    font-weight: 800;
+    color: var(--accent-1);
+}
+
+/* Cards */
+.card {
+    background: var(--bg-card);
+    backdrop-filter: var(--card-blur);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 20px;
+    transition: all 0.4s ease;
+    box-shadow: 0 4px 20px var(--shadow-color);
+}
+
+.card:hover {
+    border-color: var(--border-glow);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px var(--shadow-color);
+}
+
+/* Definition Card */
+.def-card {
+    background: var(--def-card-bg);
+    border: 1px solid var(--def-card-border);
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+}
+
+.def-card::before {
+    content: '📖';
+    position: absolute;
+    top: 10px;
+    left: 15px;
+    font-size: 24px;
+    opacity: 0.5;
+}
+
+.def-card .def-title {
+    font-size: 1.1em;
+    font-weight: 800;
+    color: var(--accent-2);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.def-card .def-text {
+    font-size: 1em;
+    line-height: 2;
+    color: var(--text-primary);
+}
+
+.def-card .def-text .highlight {
+    color: var(--accent-1);
+    font-weight: 700;
+}
+
+/* Info Card */
+.info-card {
+    background: var(--info-card-bg);
+    border: 1px solid var(--info-card-border);
+    border-radius: 16px;
+    padding: 20px 25px;
+    margin-bottom: 15px;
+    transition: all 0.4s ease;
+}
+
+.info-card .info-title {
+    font-weight: 700;
+    color: var(--accent-1);
+    margin-bottom: 8px;
+    font-size: 1.05em;
+}
+
+/* Important Card */
+.important-card {
+    background: var(--important-bg);
+    border: 1px solid var(--important-border);
+    border-radius: 16px;
+    padding: 20px 25px;
+    margin-bottom: 15px;
+    transition: all 0.4s ease;
+}
+
+.important-card .imp-title {
+    font-weight: 700;
+    color: var(--accent-4);
+    margin-bottom: 8px;
+    font-size: 1.05em;
+}
+
+/* Stat Card */
+.stat-card {
+    background: var(--stat-card-bg);
+    border: 1px solid var(--stat-card-border);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    transition: all 0.4s ease;
+}
+
+.stat-card .stat-number {
+    font-size: 2em;
+    font-weight: 900;
+    color: var(--accent-3);
+}
+
+.stat-card .stat-label {
+    font-size: 0.9em;
+    color: var(--text-secondary);
+    margin-top: 5px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+/* Numbered List */
+.numbered-list {
+    list-style: none;
+    padding: 0;
+}
+
+.numbered-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border-color);
+    line-height: 1.9;
+}
+
+.numbered-list li:last-child {
+    border-bottom: none;
+}
+
+.list-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--gradient-2);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 14px;
+    flex-shrink: 0;
+    margin-top: 4px;
+}
+
+/* Table */
+.comparison-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    border: 1px solid var(--border-color);
+}
+
+.comparison-table th {
+    background: var(--table-header-bg);
+    padding: 15px;
+    font-weight: 700;
+    color: var(--accent-2);
+    text-align: center;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.comparison-table td {
+    padding: 12px 15px;
+    text-align: center;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.comparison-table tr:nth-child(even) td {
+    background: var(--table-row-alt-bg);
+}
+
+.comparison-table tr:nth-child(odd) td {
+    background: var(--table-row-bg);
+}
+
+/* Quiz */
+.quiz-container {
+    margin-top: 30px;
+}
+
+.quiz-title {
+    font-size: 1.3em;
+    font-weight: 800;
+    color: var(--accent-3);
+    text-align: center;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.quiz-question {
+    background: var(--bg-card);
+    backdrop-filter: var(--card-blur);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 20px;
+    transition: all 0.4s ease;
+}
+
+.quiz-question.answered-correct {
+    border-color: var(--correct-border);
+    background: var(--correct-bg);
+}
+
+.quiz-question.answered-wrong {
+    border-color: var(--wrong-border);
+    background: var(--wrong-bg);
+}
+
+.q-number {
+    display: inline-block;
+    background: var(--gradient-2);
+    color: #fff;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 30px;
+    font-weight: 800;
+    font-size: 14px;
+    margin-left: 10px;
+}
+
+.q-text {
+    font-weight: 700;
+    font-size: 1.05em;
+    margin-bottom: 15px;
+    display: inline;
+}
+
+.q-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.q-option {
+    background: var(--quiz-option-bg);
+    border: 1px solid var(--quiz-option-border);
+    border-radius: 12px;
+    padding: 12px 18px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.95em;
+    font-weight: 600;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.q-option:hover:not(.disabled) {
+    background: var(--quiz-option-hover);
+    border-color: var(--accent-2);
+    transform: translateX(-5px);
+}
+
+.q-option.disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.q-option.correct {
+    background: var(--correct-bg) !important;
+    border-color: var(--correct-border) !important;
+    opacity: 1 !important;
+}
+
+.q-option.wrong {
+    background: var(--wrong-bg) !important;
+    border-color: var(--wrong-border) !important;
+    opacity: 1 !important;
+}
+
+.option-letter {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--section-icon-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 13px;
+    color: var(--accent-2);
+    flex-shrink: 0;
+}
+
+.q-feedback {
+    margin-top: 12px;
+    padding: 10px 15px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.95em;
+    display: none;
+}
+
+.q-feedback.show { display: block; }
+
+.q-feedback.correct-fb {
+    background: var(--correct-bg);
+    color: var(--correct-border);
+    border: 1px solid var(--correct-border);
+}
+
+.q-feedback.wrong-fb {
+    background: var(--wrong-bg);
+    color: var(--wrong-border);
+    border: 1px solid var(--wrong-border);
+}
+
+/* TF Options */
+.tf-options {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.tf-btn {
+    flex: 1;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid var(--quiz-option-border);
+    background: var(--quiz-option-bg);
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+    font-size: 1em;
+    font-weight: 700;
+    color: var(--text-primary);
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.tf-btn:hover:not(.disabled) {
+    border-color: var(--accent-2);
+    background: var(--quiz-option-hover);
+}
+
+.tf-btn.disabled { cursor: not-allowed; opacity: 0.7; }
+.tf-btn.correct {
+    background: var(--correct-bg) !important;
+    border-color: var(--correct-border) !important;
+    opacity: 1 !important;
+}
+.tf-btn.wrong {
+    background: var(--wrong-bg) !important;
+    border-color: var(--wrong-border) !important;
+    opacity: 1 !important;
+}
+
+/* Final Exam */
+.final-exam-header {
+    text-align: center;
+    padding: 30px;
+    background: var(--bg-card);
+    backdrop-filter: var(--card-blur);
+    border: 2px solid var(--accent-3);
+    border-radius: 20px;
+    margin-bottom: 30px;
+}
+
+.final-exam-header h2 {
+    font-size: 1.8em;
+    font-weight: 900;
+    color: var(--accent-3);
+}
+
+/* Results */
+.results-container {
+    text-align: center;
+    padding: 40px 20px;
+    background: var(--bg-card);
+    backdrop-filter: var(--card-blur);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    margin-top: 30px;
+    display: none;
+}
+
+.results-circle {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    margin: 0 auto 25px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.results-circle svg {
+    transform: rotate(-90deg);
+    width: 180px;
+    height: 180px;
+}
+
+.results-circle .bg-circle {
+    fill: none;
+    stroke: var(--border-color);
+    stroke-width: 8;
+}
+
+.results-circle .progress-circle {
+    fill: none;
+    stroke: var(--accent-1);
+    stroke-width: 8;
+    stroke-linecap: round;
+    stroke-dasharray: 502;
+    stroke-dashoffset: 502;
+    transition: stroke-dashoffset 1.5s ease;
+}
+
+.results-percentage {
+    position: absolute;
+    font-size: 2.5em;
+    font-weight: 900;
+    color: var(--accent-1);
+}
+
+.results-message {
+    font-size: 1.4em;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.results-details {
+    color: var(--text-secondary);
+    font-size: 1em;
+    margin-bottom: 25px;
+}
+
+.btn-reset {
+    padding: 12px 40px;
+    border: none;
+    border-radius: 50px;
+    background: var(--gradient-2);
+    color: #fff;
+    font-family: 'Cairo', sans-serif;
+    font-size: 1em;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-reset:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(124, 77, 255, 0.4);
+}
+
+/* Timeline */
+.timeline {
+    position: relative;
+    padding-right: 30px;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    right: 8px;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--gradient-2);
+    border-radius: 3px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 25px;
+    padding-right: 35px;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    right: -28px;
+    top: 8px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--accent-1);
+    border: 3px solid var(--bg-primary);
+    z-index: 1;
+}
+
+.timeline-date {
+    display: inline-block;
+    background: var(--gradient-2);
+    color: #fff;
+    padding: 4px 15px;
+    border-radius: 50px;
+    font-size: 0.85em;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.timeline-content {
+    background: var(--bg-card);
+    backdrop-filter: var(--card-blur);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 18px;
+    transition: all 0.4s ease;
+}
+
+.timeline-content h4 {
+    color: var(--accent-2);
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+/* Explain cards */
+.explain-card {
+    background: var(--info-card-bg);
+    border: 1px solid var(--info-card-border);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 12px;
+}
+
+.explain-card .explain-q {
+    font-weight: 700;
+    color: var(--accent-1);
+    margin-bottom: 6px;
+}
+
+.explain-card .explain-a {
+    color: var(--text-primary);
+    line-height: 2;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero h1 { font-size: 1.8em; }
+    .container { padding: 15px 12px; }
+    .card, .quiz-question, .def-card { padding: 18px; }
+    .section-header h2 { font-size: 1.3em; }
+    .section-icon { width: 45px; height: 45px; font-size: 22px; }
+    #score-counter { font-size: 12px; padding: 6px 12px; top: 10px; left: 10px; }
+    #theme-toggle { width: 42px; height: 42px; font-size: 18px; top: 10px; right: 10px; }
+    .tf-options { flex-direction: column; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .timeline { padding-right: 25px; }
+    .timeline-item { padding-right: 25px; }
+    .results-circle { width: 150px; height: 150px; }
+    .results-circle svg { width: 150px; height: 150px; }
+    .results-percentage { font-size: 2em; }
+}
+
+@media (max-width: 480px) {
+    .hero h1 { font-size: 1.5em; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body class="dark-mode">
+
+<!-- Particles -->
+<div id="particles-container"></div>
+
+<!-- Progress Bar -->
+<div id="progress-bar"><div id="progress-fill"></div></div>
+
+<!-- Score Counter -->
+<div id="score-counter">
+    <span class="score-icon">⭐</span>
+    <span>النقاط: <span id="score">0</span> / <span id="total-q">0</span></span>
+</div>
+
+<!-- Theme Toggle -->
+<button id="theme-toggle" title="تبديل الوضع">🌙</button>
+
+<!-- Scroll To Top -->
+<button id="scroll-top" title="العودة للأعلى">⬆</button>
+
+<!-- Toast -->
+<div id="toast"></div>
+
+<div class="container">
+
+    <!-- Hero -->
+    <div class="hero section">
+        <div class="hero-badge">📚 التربية الوطنية - الصف الثالث الثانوي</div>
+        <h1>الفصل الثالث: الأحزاب السياسية</h1>
+        <p>دراسة شاملة للأحزاب السياسية: تعريفها، شروط تكوينها، خصائصها، مبادئها، أهدافها، وظائفها، ومراحل نشأتها في مصر</p>
+    </div>
+
+    <!-- ============= القسم الأول: تعريف الحزب السياسي ============= -->
+    <div class="section" id="sec1">
+        <div class="section-header">
+            <div class="section-icon">🏛️</div>
+            <h2>أولاً: تعريف الحزب السياسي</h2>
+        </div>
+
+        <div class="def-card">
+            <div class="def-title">📌 ما المقصود بالحزب السياسي؟</div>
+            <div class="def-text">
+                الحزب السياسي هو <span class="highlight">مجموعة منظمة من الأفراد</span> لديها <span class="highlight">أهداف وبرامج تتفق مع القانون</span> بهدف <span class="highlight">تحسين شئون الدولة</span>.
+            </div>
+        </div>
+
+        <div class="important-card">
+            <div class="imp-title">💡 عناصر التعريف الأساسية</div>
+            <ul class="numbered-list">
+                <li><span class="list-num">1</span><span>مجموعة <strong>منظمة</strong> من الأفراد (وليست عشوائية)</span></li>
+                <li><span class="list-num">2</span><span>لديها <strong>أهداف وبرامج</strong> واضحة ومحددة</span></li>
+                <li><span class="list-num">3</span><span>تتفق مع <strong>القانون والدستور</strong></span></li>
+                <li><span class="list-num">4</span><span>هدفها النهائي: <strong>تحسين شئون الدولة</strong></span></li>
+            </ul>
+        </div>
+
+        <!-- أسئلة القسم الأول -->
+        <div class="quiz-container">
+            <div class="quiz-title">🎯 اختبر فهمك: تعريف الحزب السياسي</div>
+
+            <div class="quiz-question" id="q1">
+                <span class="q-number">1</span>
+                <span class="q-text">ما المقصود بالحزب السياسي؟</span>
+                <div class="q-options">
+                    <div class="q-option" onclick="checkAnswer(this, 'q1', true)">
+                        <span class="option-letter">أ</span>
+                        <span>مجموعة منظمة من الأفراد لديها أهداف وبرامج تتفق مع القانون لتحسين شئون الدولة</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q1', false)">
+                        <span class="option-letter">ب</span>
+                        <span>تجمع عشوائي من الأفراد للتظاهر ضد الحكومة</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q1', false)">
+                        <span class="option-letter">ج</span>
+                        <span>منظمة عسكرية تسعى للسيطرة على الحكم بالقوة</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q1', false)">
+                        <span class="option-letter">د</span>
+                        <span>جمعية خيرية تقدم خدمات اجتماعية للمواطنين</span>
+                    </div>
+                </div>
+                <div class="q-feedback" id="q1-feedback"></div>
+            </div>
+
+            <div class="quiz-question" id="q1b">
+                <span class="q-number">2</span>
+                <span class="q-text">صح أم خطأ: الحزب السياسي يمكن أن تكون أهدافه مخالفة للقانون.</span>
+                <div class="tf-options">
+                    <button class="tf-btn" onclick="checkTF(this, 'q1b', false)">❌ خطأ</button>
+                    <button class="tf-btn" onclick="checkTF(this, 'q1b', true)">✅ صح</button>
+                </div>
+                <div class="q-feedback" id="q1b-feedback"></div>
+            </div>
+
+            <div class="quiz-question" id="q1c">
+                <span class="q-number">3</span>
+                <span class="q-text">الهدف الأساسي من تكوين الحزب السياسي هو:</span>
+                <div class="q-options">
+                    <div class="q-option" onclick="checkAnswer(this, 'q1c', false)">
+                        <span class="option-letter">أ</span>
+                        <span>تحقيق مصالح شخصية لأعضاء الحزب</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q1c', true)">
+                        <span class="option-letter">ب</span>
+                        <span>تحسين شئون الدولة</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q1c', false)">
+                        <span class="option-letter">ج</span>
+                        <span>السيطرة العسكرية على البلاد</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q1c', false)">
+                        <span class="option-letter">د</span>
+                        <span>مخالفة القانون والدستور</span>
+                    </div>
+                </div>
+                <div class="q-feedback" id="q1c-feedback"></div>
+            </div>
+
+            <div class="quiz-question" id="q1d">
+                <span class="q-number">4</span>
+                <span class="q-text">صح أم خطأ: الحزب السياسي هو مجموعة عشوائية غير منظمة.</span>
+                <div class="tf-options">
+                    <button class="tf-btn" onclick="checkTF(this, 'q1d', false)">✅ صح</button>
+                    <button class="tf-btn" onclick="checkTF(this, 'q1d', true)">❌ خطأ</button>
+                </div>
+                <div class="q-feedback" id="q1d-feedback"></div>
+            </div>
+
+            <div class="quiz-question" id="q1e">
+                <span class="q-number">5</span>
+                <span class="q-text">يجب أن يكون للحزب السياسي:</span>
+                <div class="q-options">
+                    <div class="q-option" onclick="checkAnswer(this, 'q1e', false)">
+                        <span class="option-letter">أ</span>
+                        <span>قوة عسكرية مسلحة</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q1e', false)">
+                        <span class="option-letter">ب</span>
+                        <span>ارتباط بدولة أجنبية</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q1e', true)">
+                        <span class="option-letter">ج</span>
+                        <span>أهداف وبرامج تتفق مع القانون</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q1e', false)">
+                        <span class="option-letter">د</span>
+                        <span>أساس طائفي أو ديني</span>
+                    </div>
+                </div>
+                <div class="q-feedback" id="q1e-feedback"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============= القسم الثاني: شروط تكوين الأحزاب ============= -->
+    <div class="section" id="sec2">
+        <div class="section-header">
+            <div class="section-icon">📋</div>
+            <h2>ثانياً: شروط تكوين الأحزاب</h2>
+        </div>
+
+        <div class="card">
+            <p style="margin-bottom:15px; color: var(--text-secondary); font-weight:600;">حدد القانون مجموعة من الشروط الواجب توافرها لتكوين أي حزب سياسي:</p>
+            <ul class="numbered-list">
+                <li><span class="list-num">1</span><span>أن يكون للحزب <strong>أهداف وبرامج</strong> تتفق مع القانون (القانون/الدستور)</span></li>
+                <li><span class="list-num">2</span><span>أن يوفر الحزب مناخ يحقق <strong>الوحدة الوطنية</strong> بين المسلمين والمسيحيين</span></li>
+                <li><span class="list-num">3</span><span>أن يكون للحزب <strong>اسم</strong> لا يشبه اسم حزب آخر</span></li>
+                <li><span class="list-num">4</span><span>أن يكون للحزب مبادئ لا تتعارض مع <strong>القانون / الدستور</strong></span></li>
+                <li><span class="list-num">5</span><span>لا يقوم الحزب على أساس <strong>طبقي أو ديني أو طائفي</strong></span></li>
+                <li><span class="list-num">6</span><span>لا يكون للحزب تشكيلات <strong>عسكرية أو شبه عسكرية</strong></span></li>
+            </ul>
+        </div>
+
+        <div class="explain-card">
+            <div class="explain-q">❓ بم تفسر: يشترط ألا يقوم الحزب على أساس ديني أو طائفي؟</div>
+            <div class="explain-a">لأن ذلك يؤدي إلى تفرقة المواطنين وتهديد الوحدة الوطنية، فالحزب يجب أن يكون لجميع المواطنين بغض النظر عن الدين أو الطائفة.</div>
+        </div>
+
+        <div class="explain-card">
+            <div class="explain-q">❓ بم تفسر: يشترط ألا يكون للحزب تشكيلات عسكرية؟</div>
+            <div class="explain-a">لأن التشكيلات العسكرية تمثل تهديداً لأمن الدولة واستقرارها، والعمل السياسي يجب أن يكون سلمياً وديمقراطياً.</div>
+        </div>
+
+        <!-- أسئلة القسم الثاني -->
+        <div class="quiz-container">
+            <div class="quiz-title">🎯 اختبر فهمك: شروط تكوين الأحزاب</div>
+
+            <div class="quiz-question" id="q2a">
+                <span class="q-number">1</span>
+                <span class="q-text">«كل حزب سياسي يجب أن يكون له اسم دال على أيديولوجيته ولا يقوم نشاطه السياسي على أساس طائفي أو جغرافي». نستخلص مما سبق أهم ما يميز الأحزاب من حيث:</span>
+                <div class="q-options">
+                    <div class="q-option" onclick="checkAnswer(this, 'q2a', true)">
+                        <span class="option-letter">أ</span>
+                        <span>شروطها</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q2a', false)">
+                        <span class="option-letter">ب</span>
+                        <span>مبادئها</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q2a', false)">
+                        <span class="option-letter">ج</span>
+                        <span>خصائصها</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q2a', false)">
+                        <span class="option-letter">د</span>
+                        <span>أهدافها</span>
+                    </div>
+                </div>
+                <div class="q-feedback" id="q2a-feedback"></div>
+            </div>
+
+            <div class="quiz-question" id="q2b">
+                <span class="q-number">2</span>
+                <span class="q-text">صح أم خطأ: يجوز تكوين حزب سياسي على أساس ديني أو طائفي.</span>
+                <div class="tf-options">
+                    <button class="tf-btn" onclick="checkTF(this, 'q2b', true)">❌ خطأ</button>
+                    <button class="tf-btn" onclick="checkTF(this, 'q2b', false)">✅ صح</button>
+                </div>
+                <div class="q-feedback" id="q2b-feedback"></div>
+            </div>
+
+            <div class="quiz-question" id="q2c">
+                <span class="q-number">3</span>
+                <span class="q-text">من شروط تكوين الحزب أن يوفر مناخاً يحقق:</span>
+                <div class="q-options">
+                    <div class="q-option" onclick="checkAnswer(this, 'q2c', false)">
+                        <span class="option-letter">أ</span>
+                        <span>الصراع بين الأحزاب</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q2c', true)">
+                        <span class="option-letter">ب</span>
+                        <span>الوحدة الوطنية بين المسلمين والمسيحيين</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q2c', false)">
+                        <span class="option-letter">ج</span>
+                        <span>السيطرة على السلطة</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q2c', false)">
+                        <span class="option-letter">د</span>
+                        <span>التمييز الطبقي</span>
+                    </div>
+                </div>
+                <div class="q-feedback" id="q2c-feedback"></div>
+            </div>
+
+            <div class="quiz-question" id="q2d">
+                <span class="q-number">4</span>
+                <span class="q-text">صح أم خطأ: يجوز أن يكون للحزب السياسي تشكيلات عسكرية لحماية أعضائه.</span>
+                <div class="tf-options">
+                    <button class="tf-btn" onclick="checkTF(this, 'q2d', true)">❌ خطأ</button>
+                    <button class="tf-btn" onclick="checkTF(this, 'q2d', false)">✅ صح</button>
+                </div>
+                <div class="q-feedback" id="q2d-feedback"></div>
+            </div>
+
+            <div class="quiz-question" id="q2e">
+                <span class="q-number">5</span>
+                <span class="q-text">يشترط في اسم الحزب السياسي أن:</span>
+                <div class="q-options">
+                    <div class="q-option" onclick="checkAnswer(this, 'q2e', false)">
+                        <span class="option-letter">أ</span>
+                        <span>يكون باللغة الإنجليزية فقط</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q2e', true)">
+                        <span class="option-letter">ب</span>
+                        <span>لا يشبه اسم حزب آخر</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q2e', false)">
+                        <span class="option-letter">ج</span>
+                        <span>يكون مرتبطاً بدين معين</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q2e', false)">
+                        <span class="option-letter">د</span>
+                        <span>يكون مشابهاً لأحد الأحزاب القائمة</span>
+                    </div>
+                </div>
+                <div class="q-feedback" id="q2e-feedback"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============= القسم الثالث: خصائص الأحزاب ============= -->
+    <div class="section" id="sec3">
+        <div class="section-header">
+            <div class="section-icon">🌟</div>
+            <h2>ثالثاً: خصائص الأحزاب السياسية</h2>
+        </div>
+
+        <div class="important-card">
+            <div class="imp-title">📝 كيف تتذكر خصائص الأحزاب؟</div>
+            <p style="color: var(--text-secondary);">تذكر هذه الجملة: <strong style="color: var(--accent-4);">«عندك رؤية سياسية استمر حتنتشر حتلاقي دعم شعبي حتوصل للسلطة»</strong></p>
+        </div>
+
+        <div class="card">
+            <ul class="numbered-list">
+                <li><span class="list-num">1</span><span>أن يكون للحزب <strong>رؤية سياسية</strong> واضحة ومحددة</span></li>
+                <li><span class="list-num">2</span><span>أن يستمر الحزب في ممارسة نشاطه السياسي بطريقة إيجابية (<strong>الاستمرارية</strong>)</span></li>
+                <li><span class="list-num">3</span><span>أن يكون للحزب فروع في جميع أنحاء الوطن (<strong>الانتشار</strong>)</span></li>
+                <li><span class="list-num">4</span><span>أن يكون للحزب <strong>دعم شعبي</strong> خاصة في وقت الانتخابات</span></li>
+                <li><span class="list-num">5</span><span>أن يسعى الحزب للوصول إلى <strong>السلطة</strong> ولكن بطريقة ديمقراطية (<strong>السعي إلى السلطة</strong>)</span></li>
+            </ul>
+        </div>
+
+        <div class="explain-card">
+            <div class="explain-q">❓ ما المقصود بخاصية الانتشار في الأحزاب؟</div>
+            <div class="explain-a">هي أن يكون للحزب تنظيم سياسي يتم تشكيله من القمة إلى القاعدة ليغطي كافة جوانب الوطن، أي أن يكون له فروع في جميع أنحاء الوطن.</div>
+        </div>
+
+        <div class="explain-card">
+            <div class="explain-q">❓ ما المقصود بالدعم الشعبي للحزب؟</div>
+            <div class="explain-a">هو أن يسعى الحزب إلى تجميع أكبر عدد ممكن من الأفراد حول أفكاره وبرنامجه بشكل سلمي عن طريق الحوار والإقناع، خاصة في وقت الانتخابات.</div>
+        </div>
+
+        <!-- أسئلة القسم الثالث -->
+        <div class="quiz-container">
+            <div class="quiz-title">🎯 اختبر فهمك: خصائص الأحزاب</div>
+
+            <div class="quiz-question" id="q3a">
+                <span class="q-number">1</span>
+                <span class="q-text">«بلوغ الحكم لتنفيذ البرنامج الانتخابي». يعد هذا تطبيقاً لأحد خصائص الأحزاب السياسية وهو:</span>
+                <div class="q-options">
+                    <div class="q-option" onclick="checkAnswer(this, 'q3a', false)">
+                        <span class="option-letter">أ</span>
+                        <span>الدعم الشعبي</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q3a', true)">
+                        <span class="option-letter">ب</span>
+                        <span>السعي إلى السلطة</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q3a', false)">
+                        <span class="option-letter">ج</span>
+                        <span>الانتشار والاستمرارية</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q3a', false)">
+                        <span class="option-letter">د</span>
+                        <span>الرؤية السياسية</span>
+                    </div>
+                </div>
+                <div class="q-feedback" id="q3a-feedback"></div>
+            </div>
+
+            <div class="quiz-question" id="q3b">
+                <span class="q-number">2</span>
+                <span class="q-text">«كل حزب سياسي يسعى إلى تجميع أكبر عدد ممكن من الأفراد حول أفكاره وبرنامجه بشكل سلمي عن طريق الحوار والإقناع». يصف ما سبق خاصية:</span>
+                <div class="q-options">
+                    <div class="q-option" onclick="checkAnswer(this, 'q3b', false)">
+                        <span class="option-letter">أ</span>
+                        <span>السعي إلى السلطة</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q3b', false)">
+                        <span class="option-letter">ب</span>
+                        <span>الاستمرارية</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q3b', true)">
+                        <span class="option-letter">ج</span>
+                        <span>الدعم الشعبي</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q3b', false)">
+                        <span class="option-letter">د</span>
+                        <span>الرؤية السياسية</span>
+                    </div>
+                </div>
+                <div class="q-feedback" id="q3b-feedback"></div>
+            </div>
+
+            <div class="quiz-question" id="q3c">
+                <span class="q-number">3</span>
+                <span class="q-text">«الحزب تنظيم سياسي يتم تشكيله من القمة إلى القاعدة ليغطي كافة جوانب الوطن». نستخرج من ذلك خاصية:</span>
+                <div class="q-options">
+                    <div class="q-option" onclick="checkAnswer(this, 'q3c', false)">
+                        <span class="option-letter">أ</span>
+                        <span>الرؤية السياسية</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q3c', false)">
+                        <span class="option-letter">ب</span>
+                        <span>الاستمرارية</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q3c', false)">
+                        <span class="option-letter">ج</span>
+                        <span>الدعم الشعبي</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q3c', true)">
+                        <span class="option-letter">د</span>
+                        <span>الانتشار</span>
+                    </div>
+                </div>
+                <div class="q-feedback" id="q3c-feedback"></div>
+            </div>
+
+            <div class="quiz-question" id="q3d">
+                <span class="q-number">4</span>
+                <span class="q-text">«التوافق الجماهيري على مطلب معين يستخدمه الحزب لتحقيق تغيير نوعي في إحدى القضايا الهامة». يعبر ذلك عن خاصية:</span>
+                <div class="q-options">
+                    <div class="q-option" onclick="checkAnswer(this, 'q3d', false)">
+                        <span class="option-letter">أ</span>
+                        <span>الانتشار</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q3d', false)">
+                        <span class="option-letter">ب</span>
+                        <span>الاستمرارية</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q3d', false)">
+                        <span class="option-letter">ج</span>
+                        <span>الرؤية السياسية</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q3d', true)">
+                        <span class="option-letter">د</span>
+                        <span>الدعم الشعبي</span>
+                    </div>
+                </div>
+                <div class="q-feedback" id="q3d-feedback"></div>
+            </div>
+
+            <div class="quiz-question" id="q3e">
+                <span class="q-number">5</span>
+                <span class="q-text">«الهدف الأساسي من وجود الحزب أن يناضل من أجل تولي الحكم وممارسته سواء منفرداً أو بالاشتراك مع أحزاب أخرى». تلخص العبارة خاصية:</span>
+                <div class="q-options">
+                    <div class="q-option" onclick="checkAnswer(this, 'q3e', false)">
+                        <span class="option-letter">أ</span>
+                        <span>الاستمرارية والانتشار</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q3e', false)">
+                        <span class="option-letter">ب</span>
+                        <span>الرؤية السياسية</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q3e', false)">
+                        <span class="option-letter">ج</span>
+                        <span>الدعم الشعبي</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q3e', true)">
+                        <span class="option-letter">د</span>
+                        <span>السعي إلى السلطة</span>
+                    </div>
+                </div>
+                <div class="q-feedback" id="q3e-feedback"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============= القسم الرابع: مبادئ الأحزاب ============= -->
+    <div class="section" id="sec4">
+        <div class="section-header">
+            <div class="section-icon">⚖️</div>
+            <h2>رابعاً: مبادئ الأحزاب السياسية</h2>
+        </div>
+
+        <div class="important-card">
+            <div class="imp-title">📝 كيف تتذكر مبادئ الأحزاب؟</div>
+            <p style="color: var(--text-secondary);">تذكر: <strong style="color: var(--accent-4);">التنافس – التسامح – التداول</strong></p>
+        </div>
+
+        <div class="card">
+            <ul class="numbered-list">
+                <li><span class="list-num">1</span><span><strong>التنافس:</strong> التنافس مع الأحزاب الأخرى لحل مشكلات المجتمع ولكن بطريقة سليمة</span></li>
+                <li><span class="list-num">2</span><span><strong>التسامح:</strong> التسامح في قبول الأحزاب السياسية الأخرى</span></li>
+                <li><span class="list-num">3</span><span><strong>التداول:</strong> الإيمان بالتداول السلمي للسلطة</span></li>
+            </ul>
+        </div>
+
+        <div class="explain-card">
+            <div class="explain-q">❓ ما المقصود بمبدأ التداول السلمي للسلطة؟</div>
+            <div class="explain-a">يعني أنه عندما يتسلم فريق عمل له برنامج محدد مقاليد الحكم من فريق عمل آخر له برنامج مختلف، يتم ذلك بطريقة سلمية وديمقراطية دون صراع أو عنف.</div>
+        </div>
+
+        <div class="explain-card">
+            <div class="explain-q">❓ ما المقصود بمبدأ التسامح؟</div>
+            <div class="explain-a">يعني قبول الأحزاب الأخرى والاستماع لانتقاداتها واقتراحاتها وعدم رفضها، فالحزب الذي يرفض أي انتقادات من الأحزاب المعارضة يخالف مبدأ التسامح.</div>
+        </div>
+
+        <!-- أسئلة القسم الرابع -->
+        <div class="quiz-container">
+            <div class="quiz-title">🎯 اختبر فهمك: مبادئ الأحزاب</div>
+
+            <div class="quiz-question" id="q4a">
+                <span class="q-number">1</span>
+                <span class="q-text">«سيطرة تنظيم سياسي واحد وحظر الأحزاب السياسية المعارضة». تخالف العبارة مبدأ:</span>
+                <div class="q-options">
+                    <div class="q-option" onclick="checkAnswer(this, 'q4a', false)">
+                        <span class="option-letter">أ</span>
+                        <span>الصراع</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q4a', false)">
+                        <span class="option-letter">ب</span>
+                        <span>تحقيق التنافس</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q4a', false)">
+                        <span class="option-letter">ج</span>
+                        <span>ثبات السلطة</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q4a', true)">
+                        <span class="option-letter">د</span>
+                        <span>التسامح (التعددية)</span>
+                    </div>
+                </div>
+                <div class="q-feedback" id="q4a-feedback"></div>
+            </div>
+
+            <div class="quiz-question" id="q4b">
+                <span class="q-number">2</span>
+                <span class="q-text">يقول إبراهام لنكولن: «إذا كنت تريد أن تكسب أحد لقضيتك، فعليك أولاً أن تقنعه بأنك صديق له». تدافع المقولة عن مبدأ:</span>
+                <div class="q-options">
+                    <div class="q-option" onclick="checkAnswer(this, 'q4b', false)">
+                        <span class="option-letter">أ</span>
+                        <span>التداول</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q4b', false)">
+                        <span class="option-letter">ب</span>
+                        <span>الصراع</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q4b', true)">
+                        <span class="option-letter">ج</span>
+                        <span>التسامح</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q4b', false)">
+                        <span class="option-letter">د</span>
+                        <span>التنافس</span>
+                    </div>
+                </div>
+                <div class="q-feedback" id="q4b-feedback"></div>
+            </div>
+
+            <div class="quiz-question" id="q4c">
+                <span class="q-number">3</span>
+                <span class="q-text">«رفض حزب سياسي لأي انتقادات أو اقتراحات الأحزاب المعارضة». يخالف ذلك مبدأ:</span>
+                <div class="q-options">
+                    <div class="q-option" onclick="checkAnswer(this, 'q4c', false)">
+                        <span class="option-letter">أ</span>
+                        <span>الصراع</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q4c', true)">
+                        <span class="option-letter">ب</span>
+                        <span>التسامح</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q4c', false)">
+                        <span class="option-letter">ج</span>
+                        <span>ثبات السلطة</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q4c', false)">
+                        <span class="option-letter">د</span>
+                        <span>التعصب</span>
+                    </div>
+                </div>
+                <div class="q-feedback" id="q4c-feedback"></div>
+            </div>
+
+            <div class="quiz-question" id="q4d">
+                <span class="q-number">4</span>
+                <span class="q-text">«عندما يتسلم فريق عمل له برنامج محدد مقاليد الحكم من فريق عمل آخر له برنامج مختلف». يكشف ذلك عن مبدأ:</span>
+                <div class="q-options">
+                    <div class="q-option" onclick="checkAnswer(this, 'q4d', true)">
+                        <span class="option-letter">أ</span>
+                        <span>التداول</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q4d', false)">
+                        <span class="option-letter">ب</span>
+                        <span>التنافس</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q4d', false)">
+                        <span class="option-letter">ج</span>
+                        <span>التسامح</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q4d', false)">
+                        <span class="option-letter">د</span>
+                        <span>قبول الآخر</span>
+                    </div>
+                </div>
+                <div class="q-feedback" id="q4d-feedback"></div>
+            </div>
+
+            <div class="quiz-question" id="q4e">
+                <span class="q-number">5</span>
+                <span class="q-text">«تتسابق الأحزاب في تقديم حلول واضحة أمام الناخب للمشاكل الداخلية والخارجية وتخصيص لجان محايدة للإشراف على الانتخابات». تبرهن العبارة على مبدأ:</span>
+                <div class="q-options">
+                    <div class="q-option" onclick="checkAnswer(this, 'q4e', true)">
+                        <span class="option-letter">أ</span>
+                        <span>التنافس</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q4e', false)">
+                        <span class="option-letter">ب</span>
+                        <span>التداول</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q4e', false)">
+                        <span class="option-letter">ج</span>
+                        <span>التسامح</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q4e', false)">
+                        <span class="option-letter">د</span>
+                        <span>الصراع</span>
+                    </div>
+                </div>
+                <div class="q-feedback" id="q4e-feedback"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============= القسم الخامس: أهداف الأحزاب ============= -->
+    <div class="section" id="sec5">
+        <div class="section-header">
+            <div class="section-icon">🎯</div>
+            <h2>خامساً: أهداف الأحزاب السياسية</h2>
+        </div>
+
+        <div class="important-card">
+            <div class="imp-title">📝 كيف تتذكر أهداف الأحزاب؟</div>
+            <p style="color: var(--text-secondary);">تذكر: <strong style="color: var(--accent-4);">«حق الإنسان فرصة عادلة من أجل التنمية حيعيش في سلام ويصبح مواطن ديمقراطي»</strong></p>
+        </div>
+
+        <div class="card">
+            <ul class="numbered-list">
+                <li><span class="list-num">1</span><span><strong>المحافظة على حقوق الإنسان:</strong> مثل الحقوق السياسية والاقتصادية والاجتماعية</span></li>
+                <li><span class="list-num">2</span><span><strong>الحرص على تحقيق العدالة الاجتماعية:</strong> عن طريق مبدأ تكافؤ الفرص</span></li>
+                <li><span class="list-num">3</span><span><strong>المساهمة في التنمية الاقتصادية:</strong> عن طريق تشجيع الاستثمار المصري</span></li>
+                <li><span class="list-num">4</span><span><strong>تحقيق السلام الإقليمي والعالمي:</strong> عن طريق نزع أسلحة الدمار الشامل بالمنطقة العربية والعالم</span></li>
+                <li><span class="list-num">5</span><span><strong>دعم المواطنة:</strong> عن طريق المساواة بين المواطنين في الحقوق والواجبات</span></li>
+                <li><span class="list-num">6</span><span><strong>دعم الديمقراطية:</strong> عن طريق مراقبة أعمال الحكومة</span></li>
+            </ul>
+        </div>
+
+        <div class="explain-card">
+            <div class="explain-q">❓ بم تفسر: تسعى الأحزاب لتحقيق العدالة الاجتماعية؟</div>
+            <div class="explain-a">لأنها تسعى إلى تكافؤ الفرص والتوزيع العادل للدخل القومي بين الأفراد، والتقليل من الفقر ورفع مستوى دخل الفرد والأسرة وتحقيق حياة كريمة للشعب.</div>
+        </div>
+
+        <div class="explain-card">
+            <div class="explain-q">❓ بم تفسر: تسعى الأحزاب لتحقيق السلام الإقليمي والعالمي؟</div>
+            <div class="explain-a">عن طريق نزع أسلحة الدمار الشامل بالمنطقة العربية والعالم، والتعاون مع الدول والشعوب من أجل عالم يسوده العدل وحقوق الإنسان.</div>
+        </div>
+
+        <!-- أسئلة القسم الخامس -->
+        <div class="quiz-container">
+            <div class="quiz-title">🎯 اختبر فهمك: أهداف الأحزاب</div>
+
+            <div class="quiz-question" id="q5a">
+                <span class="q-number">1</span>
+                <span class="q-text">«تسعى الأحزاب السياسية إلى تكافؤ الفرص والتوزيع العادل للدخل القومي». يفسر ما سبق هدف:</span>
+                <div class="q-options">
+                    <div class="q-option" onclick="checkAnswer(this, 'q5a', false)">
+                        <span class="option-letter">أ</span>
+                        <span>دعم الديمقراطية</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q5a', false)">
+                        <span class="option-letter">ب</span>
+                        <span>تحقيق السلام</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q5a', false)">
+                        <span class="option-letter">ج</span>
+                        <span>دعم الاستقلال</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q5a', true)">
+                        <span class="option-letter">د</span>
+                        <span>تحقيق العدالة الاجتماعية</span>
+                    </div>
+                </div>
+                <div class="q-feedback" id="q5a-feedback"></div>
+            </div>
+
+            <div class="quiz-question" id="q5b">
+                <span class="q-number">2</span>
+                <span class="q-text">«تتعاون مصر مع الدول والشعوب من أجل عالم يسوده العدل وحقوق الإنسان». يصف ذلك هدف:</span>
+                <div class="q-options">
+                    <div class="q-option" onclick="checkAnswer(this, 'q5b', true)">
+                        <span class="option-letter">أ</span>
+                        <span>السلام الإقليمي والعالمي</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q5b', false)">
+                        <span class="option-letter">ب</span>
+                        <span>التنمية الاقتصادية</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q5b', false)">
+                        <span class="option-letter">ج</span>
+                        <span>العدالة الاجتماعية</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q5b', false)">
+                        <span class="option-letter">د</span>
+                        <span>دعم الديمقراطية</span>
+                    </div>
+                </div>
+                <div class="q-feedback" id="q5b-feedback"></div>
+            </div>
+
+            <div class="quiz-question" id="q5c">
+                <span class="q-number">3</span>
+                <span class="q-text">«يسعى الحزب السياسي إلى التقليل من الفقر والعمل على رفع مستوى دخل الفرد والأسرة وتحقيق حياة كريمة للشعب». وذلك لتحقيق أهدافه في:</span>
+                <div class="q-options">
+                    <div class="q-option" onclick="checkAnswer(this, 'q5c', false)">
+                        <span class="option-letter">أ</span>
+                        <span>السلام الإقليمي</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q5c', true)">
+                        <span class="option-letter">ب</span>
+                        <span>التنمية الاقتصادية</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q5c', false)">
+                        <span class="option-letter">ج</span>
+                        <span>العدالة الاجتماعية</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q5c', false)">
+                        <span class="option-letter">د</span>
+                        <span>دعم المواطنة</span>
+                    </div>
+                </div>
+                <div class="q-feedback" id="q5c-feedback"></div>
+            </div>
+
+            <div class="quiz-question" id="q5d">
+                <span class="q-number">4</span>
+                <span class="q-text">«التوزيع العادل للدخل القومي وتحقيق تكافؤ الفرص بين الأفراد» يعد أحد أهداف الأحزاب التي تساعد على تحقيق:</span>
+                <div class="q-options">
+                    <div class="q-option" onclick="checkAnswer(this, 'q5d', false)">
+                        <span class="option-letter">أ</span>
+                        <span>التنمية الاقتصادية</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q5d', true)">
+                        <span class="option-letter">ب</span>
+                        <span>العدالة الاجتماعية</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q5d', false)">
+                        <span class="option-letter">ج</span>
+                        <span>الاستثمار الأمثل للموارد</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q5d', false)">
+                        <span class="option-letter">د</span>
+                        <span>الاستقلال الوطني</span>
+                    </div>
+                </div>
+                <div class="q-feedback" id="q5d-feedback"></div>
+            </div>
+
+            <div class="quiz-question" id="q5e">
+                <span class="q-number">5</span>
+                <span class="q-text">صح أم خطأ: من أهداف الأحزاب دعم المواطنة عن طريق التمييز بين المواطنين.</span>
+                <div class="tf-options">
+                    <button class="tf-btn" onclick="checkTF(this, 'q5e', true)">❌ خطأ</button>
+                    <button class="tf-btn" onclick="checkTF(this, 'q5e', false)">✅ صح</button>
+                </div>
+                <div class="q-feedback" id="q5e-feedback"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============= القسم السادس: وظائف الأحزاب ============= -->
+    <div class="section" id="sec6">
+        <div class="section-header">
+            <div class="section-icon">⚙️</div>
+            <h2>سادساً: وظائف الأحزاب السياسية</h2>
+        </div>
+
+        <div class="important-card">
+            <div class="imp-title">📝 كيف تتذكر وظائف الأحزاب؟</div>
+            <p style="color: var(--text-secondary);">تذكر: <strong style="color: var(--accent-4);">مراقبة – توعية – تدعيم – تنمية</strong></p>
+        </div>
+
+        <div class="card">
+            <ul class="numbered-list">
+                <li><span class="list-num">1</span><span><strong>مراقبة ومحاسبة الحكومة:</strong> مراقبة أعمال الحكومة</span></li>
+                <li><span class="list-num">2</span><span><strong>توعية المواطنين:</strong> بالحقوق والواجبات والمشكلات التي يعاني منها المجتمع</span></li>
+                <li><span class="list-num">3</span><span><strong>تدعيم الديمقراطية والإصلاح السياسي:</strong> دعم الديمقراطية والإصلاح السياسي</span></li>
+                <li><span class="list-num">4</span><span><strong>تنمية المجتمع:</strong> عن طريق تعاون الأحزاب مع مؤسسات المجتمع المدني</span></li>
+            </ul>
+        </div>
+
+        <div class="explain-card">
+            <div class="explain-q">❓ بم تفسر: تعتبر مراقبة الحكومة من أهم وظائف الأحزاب؟</div>
+            <div class="explain-a">لأن الحزب السياسي إذا لم يكن حاكماً فهو يعارض من يحكم وينقد سياسته ويكشف أخطاءه، وهذا يضمن محاسبة الحكومة وتحسين أدائها.</div>
+        </div>
+
+        <!-- أسئلة القسم السادس -->
+        <div class="quiz-container">
+            <div class="quiz-title">🎯 اختبر فهمك: وظائف الأحزاب</div>
+
+            <div class="quiz-question" id="q6a">
+                <span class="q-number">1</span>
+                <span class="q-text">«الحزب السياسي إذا لم يكن حاكماً فهو يعارض من يحكم وينقد سياسته ويكشف أخطاءه». تستخلص من ذلك وظيفة:</span>
+                <div class="q-options">
+                    <div class="q-option" onclick="checkAnswer(this, 'q6a', true)">
+                        <span class="option-letter">أ</span>
+                        <span>مراقبة ومحاسبة الحكومة</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q6a', false)">
+                        <span class="option-letter">ب</span>
+                        <span>دعم الديمقراطية والإصلاح</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q6a', false)">
+                        <span class="option-letter">ج</span>
+                        <span>تحقيق التنمية المجتمعية</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q6a', false)">
+                        <span class="option-letter">د</span>
+                        <span>الحفاظ على حرية المواطن</span>
+                    </div>
+                </div>
+                <div class="q-feedback" id="q6a-feedback"></div>
+            </div>
+
+            <div class="quiz-question" id="q6b">
+                <span class="q-number">2</span>
+                <span class="q-text">«يحقق الوعي الجماعي للبشرية وجود استدامة للحضارة». نستخلص من ذلك وظيفة:</span>
+                <div class="q-options">
+                    <div class="q-option" onclick="checkAnswer(this, 'q6b', false)">
+                        <span class="option-letter">أ</span>
+                        <span>الحفاظ على حرية المواطن</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q6b', false)">
+                        <span class="option-letter">ب</span>
+                        <span>مراقبة ومحاسبة الحكومة</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q6b', false)">
+                        <span class="option-letter">ج</span>
+                        <span>تحقيق التنمية المجتمعية</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q6b', true)">
+                        <span class="option-letter">د</span>
+                        <span>توعية المواطنين (دعم الديمقراطية)</span>
+                    </div>
+                </div>
+                <div class="q-feedback" id="q6b-feedback"></div>
+            </div>
+
+            <div class="quiz-question" id="q6c">
+                <span class="q-number">3</span>
+                <span class="q-text">صح أم خطأ: من وظائف الأحزاب تنمية المجتمع عن طريق تعاون الأحزاب مع مؤسسات المجتمع المدني.</span>
+                <div class="tf-options">
+                    <button class="tf-btn" onclick="checkTF(this, 'q6c', false)">❌ خطأ</button>
+                    <button class="tf-btn" onclick="checkTF(this, 'q6c', true)">✅ صح</button>
+                </div>
+                <div class="q-feedback" id="q6c-feedback"></div>
+            </div>
+
+            <div class="quiz-question" id="q6d">
+                <span class="q-number">4</span>
+                <span class="q-text">يقول شارلوت جراي: «يكفي أن تدق الباب أو تطل بوجهك من النافذة، لا حاجة بك إلى اللف والدوران». تشير المقولة إلى خاصية:</span>
+                <div class="q-options">
+                    <div class="q-option" onclick="checkAnswer(this, 'q6d', false)">
+                        <span class="option-letter">أ</span>
+                        <span>السعي إلى الدعم والتأييد</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q6d', false)">
+                        <span class="option-letter">ب</span>
+                        <span>عدم اتباع تنظيم أجنبي</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q6d', false)">
+                        <span class="option-letter">ج</span>
+                        <span>الإعلان عن المبادئ</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q6d', true)">
+                        <span class="option-letter">د</span>
+                        <span>استمرارية الدور الإيجابي</span>
+                    </div>
+                </div>
+                <div class="q-feedback" id="q6d-feedback"></div>
+            </div>
+
+            <div class="quiz-question" id="q6e">
+                <span class="q-number">5</span>
+                <span class="q-text">صح أم خطأ: ليس من وظائف الأحزاب توعية المواطنين بحقوقهم وواجباتهم.</span>
+                <div class="tf-options">
+                    <button class="tf-btn" onclick="checkTF(this, 'q6e', true)">❌ خطأ</button>
+                    <button class="tf-btn" onclick="checkTF(this, 'q6e', false)">✅ صح</button>
+                </div>
+                <div class="q-feedback" id="q6e-feedback"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============= القسم السابع: مراحل نشأة الأحزاب ============= -->
+    <div class="section" id="sec7">
+        <div class="section-header">
+            <div class="section-icon">📜</div>
+            <h2>سابعاً: مراحل نشأة الأحزاب في مصر</h2>
+        </div>
+
+        <!-- المرحلة الأولى -->
+        <h3 style="color: var(--accent-2); font-weight:800; margin-bottom:15px; font-size:1.2em;">🔹 المرحلة الأولى (1805 : 1882م)</h3>
+        <div class="card" style="margin-bottom:25px;">
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">محمد علي</div>
+                    <div class="timeline-content">
+                        <p>أنشأ محمد علي <strong>مجلس المشورة</strong> والمجلس <strong>العالي</strong></p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">الخديوي إسماعيل 1866م</div>
+                    <div class="timeline-content">
+                        <p>أنشأ الخديوي إسماعيل <strong>مجلس شورى النواب</strong> عام 1866م</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">الاحتلال البريطاني</div>
+                    <div class="timeline-content">
+                        <p>أنشأ الاحتلال البريطاني مجلس <strong>الجمعية التشريعية</strong> و<strong>الجمعية العمومية</strong></p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">العرابيين 1879م</div>
+                    <div class="timeline-content">
+                        <p>أنشأ العرابيون <strong>مجلس النواب</strong> عام 1879م لمواجهة الاحتلال البريطاني</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- المرحلة الثانية -->
+        <h3 style="color: var(--accent-2); font-weight:800; margin-bottom:15px; font-size:1.2em;">🔹 المرحلة الثانية (1907 : 1914م)</h3>
+        <div class="card" style="margin-bottom:25px;">
+            <ul class="numbered-list">
+                <li><span class="list-num">•</span><span>أنشأ كلاً من <strong>مصطفى كامل</strong> و<strong>محمد فريد</strong> الحزب الوطني</span></li>
+                <li><span class="list-num">•</span><span>أنشأ <strong>أحمد لطفي السيد</strong> حزب الأمة</span></li>
+            </ul>
+        </div>
+
+        <!-- المرحلة الثالثة -->
+        <h3 style="color: var(--accent-2); font-weight:800; margin-bottom:15px; font-size:1.2em;">🔹 المرحلة الثالثة (1919 : 1952م)</h3>
+        <div class="card" style="margin-bottom:25px;">
+            <ul class="numbered-list">
+                <li><span class="list-num">•</span><span>صدور <strong>دستور 1923م</strong> الذي ينص على: <strong>حرية تكوين الأحزاب السياسية</strong></span></li>
+                <li><span class="list-num">•</span><span>تكونت الأحزاب السياسية ومن أهمهم حزب <strong>الوفد</strong> برئاسة <strong>سعد زغلول</strong></span></li>
+                <li><span class="list-num">•</span><span>كان حزب الوفد يتصارع مع <strong>القصر والاحتلال</strong> فأدى ذلك إلى <strong>ضعف الأحزاب السياسية وعدم إثراء الحياة النيابية في مصر</strong></span></li>
+            </ul>
+        </div>
+
+        <div class="explain-card">
+            <div class="explain-q">❓ ما النتائج المترتبة على: صراع حزب الوفد مع القصر والاحتلال؟</div>
+            <div class="explain-a">أدى ذلك إلى ضعف الأحزاب السياسية وعدم إثراء الحياة النيابية في مصر.</div>
+        </div>
+
+        <!-- المرحلة الرابعة -->
+        <h3 style="color: var(--accent-2); font-weight:800; margin-bottom:15px; font-size:1.2em;">🔹 المرحلة الرابعة</h3>
+
+        <div class="info-card" style="margin-bottom:15px;">
+            <div class="info-title">🏛️ فترة حكم الرئيس جمال عبد الناصر (1956 : 1971م)</div>
+            <ul class="numbered-list">
+                <li><span class="list-num">•</span><span>قام بإلغاء <strong>دستور 1923</strong> وأنشأ <strong>دستور 1956</strong> الذي ينص على:</span></li>
+                <li><span class="list-num">•</span><span>السلطة التشريعية في يد مجلس منتخب وهو <strong>مجلس الأمة</strong></span></li>
+                <li><span class="list-num">•</span><span>عُرف ذلك بـ <strong>التنظيم السياسي الواحد</strong> وسمي أيضاً بـ <strong>الاتحاد الاشتراكي</strong></span></li>
+            </ul>
+        </div>
+
+        <div class="info-card" style="margin-bottom:15px;">
+            <div class="info-title">🏛️ فترة حكم الرئيس محمد أنور السادات (1971 : 1981م)</div>
+            <ul class="numbered-list">
+                <li><span class="list-num">•</span><span>أصدر ورقة تطوير الاتحاد الاشتراكي عام 1974م عن طريق:</span></li>
+                <li><span class="list-num">•</span><span>إنشاء <strong>منابر</strong> للرأي وتحويلها إلى <strong>أحزاب سياسية</strong></span></li>
+                <li><span class="list-num">•</span><span>ثم زاد عدد الأحزاب إلى <strong>عدة أحزاب سياسية</strong> وهي مرحلة <strong>التعددية الحزبية</strong></span></li>
+            </ul>
+        </div>
+
+        <div class="info-card" style="margin-bottom:15px;">
+            <div class="info-title">🏛️ فترة حكم الرئيس محمد حسني مبارك (1981 : 2011م)</div>
+            <ul class="numbered-list">
+                <li><span class="list-num">•</span><span>زاد فيها عدد الأحزاب السياسية من (<strong>5</strong> إلى <strong>24</strong> حزب) وهذا يعني الوصول إلى قمة الديمقراطية</span></li>
+                <li><span class="list-num">•</span><span>ولكن كان الحزب <strong>الوطني</strong> هو المسيطر على باقي الأحزاب السياسية</span></li>
+                <li><span class="list-num">•</span><span>حيث حصل الحزب الوطني على نسبة (<strong>90</strong>)% من مقاعد مجلس الشعب والشورى</span></li>
+                <li><span class="list-num">•</span><span>فأدى ذلك إلى قيام <strong>ثورة 25 يناير 2011م</strong></span></li>
+            </ul>
+        </div>
+
+        <div class="stat-card" style="margin-bottom:20px;">
+            <div class="stat-number">90%</div>
+            <div class="stat-label">نسبة مقاعد الحزب الوطني في مجلس الشعب والشورى (في عهد مبارك)</div>
+        </div>
+
+        <div class="explain-card">
+            <div class="explain-q">❓ ما النتائج المترتبة على: سيطرة الحزب الوطني على 90% من المقاعد؟</div>
+            <div class="explain-a">أدى ذلك إلى قيام ثورة 25 يناير 2011م.</div>
+        </div>
+
+        <div class="info-card" style="margin-bottom:15px;">
+            <div class="info-title">🏛️ بعد ثورة 25 يناير 2011م وثورة 30 يونيو 2013م</div>
+            <p>تم إنشاء مجموعة من الأحزاب السياسية للحفاظ على مكتسبات الثورة والوصول إلى مستقبل أفضل للمصريين.</p>
+        </div>
+
+        <!-- جدول مقارنة المراحل -->
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>المرحلة</th>
+                    <th>الفترة</th>
+                    <th>أهم الأحداث</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>الأولى</strong></td>
+                    <td>1805-1882م</td>
+                    <td>إنشاء مجالس شورية (محمد علي، إسماعيل، العرابيون)</td>
+                </tr>
+                <tr>
+                    <td><strong>الثانية</strong></td>
+                    <td>1907-1914م</td>
+                    <td>الحزب الوطني (مصطفى كامل) وحزب الأمة</td>
+                </tr>
+                <tr>
+                    <td><strong>الثالثة</strong></td>
+                    <td>1919-1952م</td>
+                    <td>دستور 1923 وحزب الوفد (سعد زغلول)</td>
+                </tr>
+                <tr>
+                    <td><strong>الرابعة</strong></td>
+                    <td>1956-حتى الآن</td>
+                    <td>التنظيم الواحد → التعددية → ثورة يناير</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- أسئلة القسم السابع -->
+        <div class="quiz-container">
+            <div class="quiz-title">🎯 اختبر فهمك: مراحل نشأة الأحزاب</div>
+
+            <div class="quiz-question" id="q7a">
+                <span class="q-number">1</span>
+                <span class="q-text">«انتهاء التعددية الحزبية في مصر ودخول مصر مرحلة سياسية جديدة تعتمد على التنظيم السياسي الواحد». يكشف ذلك عن مرحلة:</span>
+                <div class="q-options">
+                    <div class="q-option" onclick="checkAnswer(this, 'q7a', true)">
+                        <span class="option-letter">أ</span>
+                        <span>ما بعد ثورة 1952م (عهد عبد الناصر)</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q7a', false)">
+                        <span class="option-letter">ب</span>
+                        <span>ما قبل ثورة 1919م</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q7a', false)">
+                        <span class="option-letter">ج</span>
+                        <span>ما بعد ثورة 1919م</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q7a', false)">
+                        <span class="option-letter">د</span>
+                        <span>ما بعد ثورة 2011م</span>
+                    </div>
+                </div>
+                <div class="q-feedback" id="q7a-feedback"></div>
+            </div>
+
+            <div class="quiz-question" id="q7b">
+                <span class="q-number">2</span>
+                <span class="q-text">صح أم خطأ: أنشأ مصطفى كامل ومحمد فريد حزب الوفد.</span>
+                <div class="tf-options">
+                    <button class="tf-btn" onclick="checkTF(this, 'q7b', true)">❌ خطأ</button>
+                    <button class="tf-btn" onclick="checkTF(this, 'q7b', false)">✅ صح</button>
+                </div>
+                <div class="q-feedback" id="q7b-feedback"></div>
+            </div>
+
+            <div class="quiz-question" id="q7c">
+                <span class="q-number">3</span>
+                <span class="q-text">الدستور الذي نص على حرية تكوين الأحزاب السياسية هو دستور:</span>
+                <div class="q-options">
+                    <div class="q-option" onclick="checkAnswer(this, 'q7c', false)">
+                        <span class="option-letter">أ</span>
+                        <span>1956م</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q7c', true)">
+                        <span class="option-letter">ب</span>
+                        <span>1923م</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q7c', false)">
+                        <span class="option-letter">ج</span>
+                        <span>1971م</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q7c', false)">
+                        <span class="option-letter">د</span>
+                        <span>2014م</span>
+                    </div>
+                </div>
+                <div class="q-feedback" id="q7c-feedback"></div>
+            </div>
+
+            <div class="quiz-question" id="q7d">
+                <span class="q-number">4</span>
+                <span class="q-text">بدأت مرحلة التعددية الحزبية في عهد الرئيس:</span>
+                <div class="q-options">
+                    <div class="q-option" onclick="checkAnswer(this, 'q7d', false)">
+                        <span class="option-letter">أ</span>
+                        <span>جمال عبد الناصر</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q7d', true)">
+                        <span class="option-letter">ب</span>
+                        <span>محمد أنور السادات</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q7d', false)">
+                        <span class="option-letter">ج</span>
+                        <span>محمد حسني مبارك</span>
+                    </div>
+                    <div class="q-option" onclick="checkAnswer(this, 'q7d', false)">
+                        <span class="option-letter">د</span>
+                        <span>عبد الفتاح السيسي</span>
+                    </div>
+                </div>
+                <div class="q-feedback" id="q7d-feedback"></div>
+            </div>
+
+            <div class="quiz-question" id="q7e">
+                <span class="q-number">5</span>
+                <span class="q-text">صح أم خطأ: حصل الحزب الوطني على نسبة 90% من مقاعد مجلس الشعب والشورى في عهد مبارك.</span>
+                <div class="tf-options">
+                    <button class="tf-btn" onclick="checkTF(this, 'q7e', false)">❌ خطأ</button>
+                    <button class="tf-btn" onclick="checkTF(this, 'q7e', true)">✅ صح</button>
+                </div>
+                <div class="q-feedback" id="q7e-feedback"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============= الاختبار النهائي ============= -->
+    <div class="section" id="final-exam-section">
+        <div class="final-exam-header">
+            <h2>📝 الاختبار النهائي الشامل</h2>
+            <p style="color: var(--text-secondary); margin-top:10px;">10 أسئلة شاملة على الفصل الثالث: الأحزاب السياسية</p>
+        </div>
+
+        <div class="quiz-question" id="f1">
+            <span class="q-number">1</span>
+            <span class="q-text">الحزب السياسي هو مجموعة منظمة من الأفراد لديها أهداف وبرامج تتفق مع .............. لتحسين شئون الدولة.</span>
+            <div class="q-options">
+                <div class="q-option" onclick="checkFinal(this, 'f1', false)">
+                    <span class="option-letter">أ</span><span>رغبات الحزب</span>
+                </div>
+                <div class="q-option" onclick="checkFinal(this, 'f1', true)">
+                    <span class="option-letter">ب</span><span>القانون</span>
+                </div>
+                <div class="q-option" onclick="checkFinal(this, 'f1', false)">
+                    <span class="option-letter">ج</span><span>الدول الأجنبية</span>
+                </div>
+                <div class="q-option" onclick="checkFinal(this, 'f1', false)">
+                    <span class="option-letter">د</span><span>المصالح الشخصية</span>
+                </div>
+            </div>
+            <div class="q-feedback" id="f1-feedback"></div>
+        </div>
+
+        <div class="quiz-question" id="f2">
+            <span class="q-number">2</span>
+            <span class="q-text">صح أم خطأ: يجوز أن يقوم الحزب السياسي على أساس طبقي أو ديني.</span>
+            <div class="tf-options">
+                <button class="tf-btn" onclick="checkFinalTF(this, 'f2', true)">❌ خطأ</button>
+                <button class="tf-btn" onclick="checkFinalTF(this, 'f2', false)">✅ صح</button>
+            </div>
+            <div class="q-feedback" id="f2-feedback"></div>
+        </div>
+
+        <div class="quiz-question" id="f3">
+            <span class="q-number">3</span>
+            <span class="q-text">من خصائص الأحزاب أن يكون للحزب فروع في جميع أنحاء الوطن، وهذا يعبر عن خاصية:</span>
+            <div class="q-options">
+                <div class="q-option" onclick="checkFinal(this, 'f3', false)">
+                    <span class="option-letter">أ</span><span>الاستمرارية</span>
+                </div>
+                <div class="q-option" onclick="checkFinal(this, 'f3', false)">
+                    <span class="option-letter">ب</span><span>الدعم الشعبي</span>
+                </div>
+                <div class="q-option" onclick="checkFinal(this, 'f3', true)">
+                    <span class="option-letter">ج</span><span>الانتشار</span>
+                </div>
+                <div class="q-option" onclick="checkFinal(this, 'f3', false)">
+                    <span class="option-letter">د</span><span>الرؤية السياسية</span>
+                </div>
+            </div>
+            <div class="q-feedback" id="f3-feedback"></div>
+        </div>
+
+        <div class="quiz-question" id="f4">
+            <span class="q-number">4</span>
+            <span class="q-text">مبدأ الإيمان بالتداول السلمي للسلطة يعني:</span>
+            <div class="q-options">
+                <div class="q-option" onclick="checkFinal(this, 'f4', false)">
+                    <span class="option-letter">أ</span><span>السيطرة الدائمة على الحكم</span>
+                </div>
+                <div class="q-option" onclick="checkFinal(this, 'f4', true)">
+                    <span class="option-letter">ب</span><span>انتقال السلطة من فريق لآخر بطريقة سلمية</span>
+                </div>
+                <div class="q-option" onclick="checkFinal(this, 'f4', false)">
+                    <span class="option-letter">ج</span><span>رفض أي تغيير في الحكم</span>
+                </div>
+                <div class="q-option" onclick="checkFinal(this, 'f4', false)">
+                    <span class="option-letter">د</span><span>استخدام القوة العسكرية</span>
+                </div>
+            </div>
+            <div class="q-feedback" id="f4-feedback"></div>
+        </div>
+
+        <div class="quiz-question" id="f5">
+            <span class="q-number">5</span>
+            <span class="q-text">من أهداف الأحزاب تحقيق العدالة الاجتماعية عن طريق:</span>
+            <div class="q-options">
+                <div class="q-option" onclick="checkFinal(this, 'f5', true)">
+                    <span class="option-letter">أ</span><span>مبدأ تكافؤ الفرص</span>
+                </div>
+                <div class="q-option" onclick="checkFinal(this, 'f5', false)">
+                    <span class="option-letter">ب</span><span>التمييز بين المواطنين</span>
+                </div>
+                <div class="q-option" onclick="checkFinal(this, 'f5', false)">
+                    <span class="option-letter">ج</span><span>نزع الأسلحة</span>
+                </div>
+                <div class="q-option" onclick="checkFinal(this, 'f5', false)">
+                    <span class="option-letter">د</span><span>مراقبة الحكومة</span>
+                </div>
+            </div>
+            <div class="q-feedback" id="f5-feedback"></div>
+        </div>
+
+        <div class="quiz-question" id="f6">
+            <span class="q-number">6</span>
+            <span class="q-text">صح أم خطأ: أنشأ الرئيس جمال عبد الناصر دستور 1956 الذي أنهى التعددية الحزبية.</span>
+            <div class="tf-options">
+                <button class="tf-btn" onclick="checkFinalTF(this, 'f6', false)">❌ خطأ</button>
+                <button class="tf-btn" onclick="checkFinalTF(this, 'f6', true)">✅ صح</button>
+            </div>
+            <div class="q-feedback" id="f6-feedback"></div>
+        </div>
+
+        <div class="quiz-question" id="f7">
+            <span class="q-number">7</span>
+            <span class="q-text">من وظائف الأحزاب السياسية:</span>
+            <div class="q-options">
+                <div class="q-option" onclick="checkFinal(this, 'f7', false)">
+                    <span class="option-letter">أ</span><span>تشكيل ميليشيات عسكرية</span>
+                </div>
+                <div class="q-option" onclick="checkFinal(this, 'f7', true)">
+                    <span class="option-letter">ب</span><span>مراقبة ومحاسبة الحكومة</span>
+                </div>
+                <div class="q-option" onclick="checkFinal(this, 'f7', false)">
+                    <span class="option-letter">ج</span><span>التمييز بين المواطنين</span>
+                </div>
+                <div class="q-option" onclick="checkFinal(this, 'f7', false)">
+                    <span class="option-letter">د</span><span>فرض رأي واحد على الشعب</span>
+                </div>
+            </div>
+            <div class="q-feedback" id="f7-feedback"></div>
+        </div>
+
+        <div class="quiz-question" id="f8">
+            <span class="q-number">8</span>
+            <span class="q-text">أنشأ حزب الوفد برئاسة:</span>
+            <div class="q-options">
+                <div class="q-option" onclick="checkFinal(this, 'f8', false)">
+                    <span class="option-letter">أ</span><span>مصطفى كامل</span>
+                </div>
+                <div class="q-option" onclick="checkFinal(this, 'f8', true)">
+                    <span class="option-letter">ب</span><span>سعد زغلول</span>
+                </div>
+                <div class="q-option" onclick="checkFinal(this, 'f8', false)">
+                    <span class="option-letter">ج</span><span>أحمد لطفي السيد</span>
+                </div>
+                <div class="q-option" onclick="checkFinal(this, 'f8', false)">
+                    <span class="option-letter">د</span><span>محمد فريد</span>
+                </div>
+            </div>
+            <div class="q-feedback" id="f8-feedback"></div>
+        </div>
+
+        <div class="quiz-question" id="f9">
+            <span class="q-number">9</span>
+            <span class="q-text">«تتسابق الأحزاب في تقديم حلول للمشاكل الداخلية والخارجية». يعبر ذلك عن مبدأ:</span>
+            <div class="q-options">
+                <div class="q-option" onclick="checkFinal(this, 'f9', true)">
+                    <span class="option-letter">أ</span><span>التنافس</span>
+                </div>
+                <div class="q-option" onclick="checkFinal(this, 'f9', false)">
+                    <span class="option-letter">ب</span><span>التداول</span>
+                </div>
+                <div class="q-option" onclick="checkFinal(this, 'f9', false)">
+                    <span class="option-letter">ج</span><span>التسامح</span>
+                </div>
+                <div class="q-option" onclick="checkFinal(this, 'f9', false)">
+                    <span class="option-letter">د</span><span>الصراع</span>
+                </div>
+            </div>
+            <div class="q-feedback" id="f9-feedback"></div>
+        </div>
+
+        <div class="quiz-question" id="f10">
+            <span class="q-number">10</span>
+            <span class="q-text">صح أم خطأ: بدأت مرحلة التعددية الحزبية في عهد الرئيس جمال عبد الناصر.</span>
+            <div class="tf-options">
+                <button class="tf-btn" onclick="checkFinalTF(this, 'f10', true)">❌ خطأ</button>
+                <button class="tf-btn" onclick="checkFinalTF(this, 'f10', false)">✅ صح</button>
+            </div>
+            <div class="q-feedback" id="f10-feedback"></div>
+        </div>
+
+        <!-- Results Container -->
+        <div class="results-container" id="results-container">
+            <div class="results-circle">
+                <svg viewBox="0 0 170 170">
+                    <circle class="bg-circle" cx="85" cy="85" r="80"></circle>
+                    <circle class="progress-circle" id="result-circle" cx="85" cy="85" r="80"></circle>
+                </svg>
+                <span class="results-percentage" id="result-percentage">0%</span>
+            </div>
+            <div class="results-message" id="result-message"></div>
+            <div class="results-details" id="result-details"></div>
+            <button class="btn-reset" onclick="resetFinalExam()">🔄 إعادة الاختبار</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+// ========== Theme Toggle ==========
+const body = document.body;
+const themeBtn = document.getElementById('theme-toggle');
+const savedTheme = localStorage.getItem('theme');
+
+if (savedTheme === 'light') {
+    body.classList.remove('dark-mode');
+    body.classList.add('light-mode');
+    themeBtn.textContent = '☀️';
+} else {
+    body.classList.add('dark-mode');
+    body.classList.remove('light-mode');
+    themeBtn.textContent = '🌙';
+}
+
+themeBtn.addEventListener('click', () => {
+    if (body.classList.contains('dark-mode')) {
+        body.classList.remove('dark-mode');
+        body.classList.add('light-mode');
+        themeBtn.textContent = '☀️';
+        localStorage.setItem('theme', 'light');
+        showToast('☀️ تم تفعيل الوضع النهاري');
+    } else {
+        body.classList.remove('light-mode');
+        body.classList.add('dark-mode');
+        themeBtn.textContent = '🌙';
+        localStorage.setItem('theme', 'dark');
+        showToast('🌙 تم تفعيل الوضع الليلي');
+    }
+});
+
+// ========== Toast ==========
+function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2500);
+}
+
+// ========== Particles ==========
+function createParticles() {
+    const container = document.getElementById('particles-container');
+    const colors = ['#00d4aa', '#7c4dff', '#ff6b9d', '#ffd93d'];
+    for (let i = 0; i < 30; i++) {
+        const p = document.createElement('div');
+        p.classList.add('particle');
+        const size = Math.random() * 6 + 2;
+        p.style.width = size + 'px';
+        p.style.height = size + 'px';
+        p.style.left = Math.random() * 100 + '%';
+        p.style.background = colors[Math.floor(Math.random() * colors.length)];
+        p.style.animationDuration = (Math.random() * 15 + 10) + 's';
+        p.style.animationDelay = (Math.random() * 10) + 's';
+        container.appendChild(p);
+    }
+}
+createParticles();
+
+// ========== Progress Bar ==========
+window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const scrollPercent = (scrollTop / docHeight) * 100;
+    document.getElementById('progress-fill').style.width = scrollPercent + '%';
+
+    // Scroll to top button
+    const btn = document.getElementById('scroll-top');
+    if (scrollTop > 500) {
+        btn.style.display = 'flex';
+    } else {
+        btn.style.display = 'none';
+    }
+});
+
+document.getElementById('scroll-top').addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// ========== Fade In Sections ==========
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+        }
+    });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.section').forEach(sec => observer.observe(sec));
+
+// ========== Quiz System ==========
+let score = 0;
+let totalAnswered = 0;
+const totalQuestions = 35; // 7 sections × 5 questions each
+document.getElementById('total-q').textContent = totalQuestions;
+
+function updateScore() {
+    document.getElementById('score').textContent = score;
+}
+
+function checkAnswer(optionEl, qId, isCorrect) {
+    const question = document.getElementById(qId);
+    if (question.classList.contains('answered')) return;
+    question.classList.add('answered');
+    totalAnswered++;
+
+    const options = question.querySelectorAll('.q-option');
+    options.forEach(opt => opt.classList.add('disabled'));
+
+    const feedback = document.getElementById(qId + '-feedback');
+    feedback.classList.add('show');
+
+    if (isCorrect) {
+        optionEl.classList.add('correct');
+        question.classList.add('answered-correct');
+        feedback.classList.add('correct-fb');
+        feedback.textContent = '✅ إجابة صحيحة! أحسنت 🎉';
+        score++;
+    } else {
+        optionEl.classList.add('wrong');
+        question.classList.add('answered-wrong');
+        feedback.classList.add('wrong-fb');
+        // Find correct answer
+        options.forEach(opt => {
+            if (opt.getAttribute('onclick').includes('true')) {
+                opt.classList.add('correct');
+            }
+        });
+        const correctText = question.querySelector('.q-option.correct span:last-child')?.textContent || '';
+        feedback.textContent = '❌ إجابة خاطئة! الإجابة الصحيحة: ' + correctText;
+    }
+    updateScore();
+}
+
+function checkTF(btnEl, qId, isCorrect) {
+    const question = document.getElementById(qId);
+    if (question.classList.contains('answered')) return;
+    question.classList.add('answered');
+    totalAnswered++;
+
+    const btns = question.querySelectorAll('.tf-btn');
+    btns.forEach(b => b.classList.add('disabled'));
+
+    const feedback = document.getElementById(qId + '-feedback');
+    feedback.classList.add('show');
+
+    if (isCorrect) {
+        btnEl.classList.add('correct');
+        question.classList.add('answered-correct');
+        feedback.classList.add('correct-fb');
+        feedback.textContent = '✅ إجابة صحيحة! أحسنت 🎉';
+        score++;
+    } else {
+        btnEl.classList.add('wrong');
+        question.classList.add('answered-wrong');
+        feedback.classList.add('wrong-fb');
+        btns.forEach(b => {
+            if (b.getAttribute('onclick').includes('true')) {
+                b.classList.add('correct');
+            }
+        });
+        feedback.textContent = '❌ إجابة خاطئة!';
+    }
+    updateScore();
+}
+
+// ========== Final Exam ==========
+let finalScore = 0;
+let finalAnswered = 0;
+const finalTotal = 10;
+
+function checkFinal(optionEl, qId, isCorrect) {
+    const question = document.getElementById(qId);
+    if (question.classList.contains('answered')) return;
+    question.classList.add('answered');
+    finalAnswered++;
+    totalAnswered++;
+
+    const options = question.querySelectorAll('.q-option');
+    options.forEach(opt => opt.classList.add('disabled'));
+
+    const feedback = document.getElementById(qId + '-feedback');
+    feedback.classList.add('show');
+
+    if (isCorrect) {
+        optionEl.classList.add('correct');
+        question.classList.add('answered-correct');
+        feedback.classList.add('correct-fb');
+        feedback.textContent = '✅ إجابة صحيحة! أحسنت 🎉';
+        finalScore++;
+        score++;
+    } else {
+        optionEl.classList.add('wrong');
+        question.classList.add('answered-wrong');
+        feedback.classList.add('wrong-fb');
+        options.forEach(opt => {
+            if (opt.getAttribute('onclick').includes('true')) {
+                opt.classList.add('correct');
+            }
+        });
+        const correctText = question.querySelector('.q-option.correct span:last-child')?.textContent || '';
+        feedback.textContent = '❌ إجابة خاطئة! الإجابة الصحيحة: ' + correctText;
+    }
+    updateScore();
+
+    if (finalAnswered === finalTotal) {
+        setTimeout(showResults, 800);
+    }
+}
+
+function checkFinalTF(btnEl, qId, isCorrect) {
+    const question = document.getElementById(qId);
+    if (question.classList.contains('answered')) return;
+    question.classList.add('answered');
+    finalAnswered++;
+    totalAnswered++;
+
+    const btns = question.querySelectorAll('.tf-btn');
+    btns.forEach(b => b.classList.add('disabled'));
+
+    const feedback = document.getElementById(qId + '-feedback');
+    feedback.classList.add('show');
+
+    if (isCorrect) {
+        btnEl.classList.add('correct');
+        question.classList.add('answered-correct');
+        feedback.classList.add('correct-fb');
+        feedback.textContent = '✅ إجابة صحيحة! أحسنت 🎉';
+        finalScore++;
+        score++;
+    } else {
+        btnEl.classList.add('wrong');
+        question.classList.add('answered-wrong');
+        feedback.classList.add('wrong-fb');
+        btns.forEach(b => {
+            if (b.getAttribute('onclick').includes('true')) {
+                b.classList.add('correct');
+            }
+        });
+        feedback.textContent = '❌ إجابة خاطئة!';
+    }
+    updateScore();
+
+    if (finalAnswered === finalTotal) {
+        setTimeout(showResults, 800);
+    }
+}
+
+function showResults() {
+    const container = document.getElementById('results-container');
+    container.style.display = 'block';
+
+    const percent = Math.round((finalScore / finalTotal) * 100);
+    document.getElementById('result-percentage').textContent = percent + '%';
+
+    // Animate circle
+    const circle = document.getElementById('result-circle');
+    const circumference = 2 * Math.PI * 80;
+    const offset = circumference - (percent / 100) * circumference;
+    setTimeout(() => {
+        circle.style.strokeDashoffset = offset;
+    }, 100);
+
+    // Color based on score
+    if (percent >= 80) {
+        circle.style.stroke = '#00c853';
+    } else if (percent >= 60) {
+        circle.style.stroke = '#ffd93d';
+    } else {
+        circle.style.stroke = '#ff1744';
+    }
+
+    // Message
+    const msgEl = document.getElementById('result-message');
+    const detailsEl = document.getElementById('result-details');
+
+    if (percent >= 90) {
+        msgEl.textContent = '🏆 ممتاز! أداء رائع!';
+        msgEl.style.color = '#00c853';
+    } else if (percent >= 75) {
+        msgEl.textContent = '🌟 جيد جداً! استمر!';
+        msgEl.style.color = '#00d4aa';
+    } else if (percent >= 60) {
+        msgEl.textContent = '👍 جيد، يمكنك التحسن!';
+        msgEl.style.color = '#ffd93d';
+    } else {
+        msgEl.textContent = '📚 يحتاج مراجعة، حاول مرة أخرى!';
+        msgEl.style.color = '#ff1744';
+    }
+
+    detailsEl.textContent = `أجبت على ${finalScore} من ${finalTotal} أسئلة بشكل صحيح`;
+
+    container.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function resetFinalExam() {
+    finalScore = 0;
+    finalAnswered = 0;
+
+    // Reset final questions
+    for (let i = 1; i <= 10; i++) {
+        const q = document.getElementById('f' + i);
+        if (!q) continue;
+        q.classList.remove('answered', 'answered-correct', 'answered-wrong');
+
+        const options = q.querySelectorAll('.q-option');
+        options.forEach(opt => {
+            opt.classList.remove('correct', 'wrong', 'disabled');
+        });
+
+        const tfs = q.querySelectorAll('.tf-btn');
+        tfs.forEach(tf => {
+            tf.classList.remove('correct', 'wrong', 'disabled');
+        });
+
+        const fb = document.getElementById('f' + i + '-feedback');
+        if (fb) {
+            fb.classList.remove('show', 'correct-fb', 'wrong-fb');
+            fb.textContent = '';
+        }
+    }
+
+    // Recalculate score (subtract final exam answers)
+    // We need to recalculate based on section quizzes only
+    score = 0;
+    totalAnswered = 0;
+    document.querySelectorAll('.quiz-question.answered').forEach(q => {
+        if (!q.id.startsWith('f')) {
+            totalAnswered++;
+            if (q.classList.contains('answered-correct')) score++;
+        }
+    });
+    updateScore();
+
+    const container = document.getElementById('results-container');
+    container.style.display = 'none';
+
+    // Reset circle
+    const circle = document.getElementById('result-circle');
+    circle.style.strokeDashoffset = 502;
+
+    document.getElementById('final-exam-section').scrollIntoView({ behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>
